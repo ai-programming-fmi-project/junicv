@@ -177,7 +177,7 @@ All tickets go to `dev`. `main` gets `dev` at the end of each milestone, so `mai
 
 **Checked:** documentation of both in December 2026. In a small trial with version 2.85, typed output, tools and our own check of a quote worked with its test model. A small local model (`llama3.2`) answered without using the tools, and our check rejected the answer. This was one try, so ticket "Measuring tool and first model check" has to measure local models properly.
 
-**Decision:** Pydantic AI, version 2. It fits FastAPI and Pydantic, which we already use. We still have to explain at the defence what it does for us: the tool loop, the retries and the limits.
+**Decision:** Pydantic AI, version 2. It fits FastAPI and Pydantic, which we already use. Both of us must understand what it does for us: the tool loop, the retries and the limits.
 
 **Not chosen:** The Vercel AI SDK offers similar functions, but only for TypeScript, so the backend could not stay in Python. LangChain is larger than we need. LiteLLM would leave the tool loop and the repeated tries to us.
 
