@@ -1,6 +1,5 @@
 FROM python:3.12.16-slim
 
-# Show logs at once and keep __pycache__ out of the mounted source folders.
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 
 WORKDIR /app
