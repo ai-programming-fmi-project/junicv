@@ -2,7 +2,7 @@
 
 JuniCV generates a complete one-page CV for a junior software developer, written for one specific job posting. It uses the candidate's existing CV and the code in their GitHub account, and returns a finished PDF.
 
-Final project for the course Applied AI Programming, FMI, 2026/2027. **Status:** the design is complete, the implementation has not started.
+Final project for the course Applied AI Programming, FMI, 2026/2027. **Status:** the design is complete, the implementation has started.
 
 ## Proposal
 
@@ -77,7 +77,19 @@ For the next job the user starts at step 3 and gets a different CV from the same
 
 ## Getting started
 
-*Will be added with the first implementation task: requirements, configuration, start commands and address.*
+**You need** Git and [Docker](https://docs.docker.com/get-started/get-docker/) with Docker Compose. Docker has to be running, and the ports 5173 and 8000 have to be free.
+
+```bash
+git clone https://github.com/ai-programming-fmi-project/junicv.git
+cd junicv
+git switch dev
+cp .env.example .env
+docker compose up --build
+```
+
+Then open <http://localhost:5173>. The page shows "Backend answers". The API is at <http://localhost:8000>, with its documentation at <http://localhost:8000/docs>.
+
+All values in `.env` can stay empty for now. `Ctrl+C` stops the project, and the data in the database is kept.
 
 ## Team
 

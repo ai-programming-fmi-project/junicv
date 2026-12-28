@@ -55,6 +55,7 @@ Created by the first implementation ticket. If a folder does not exist yet, do n
 ## Code
 
 - Readable code with small functions and clear names. Both team members must be able to explain all of it.
+- No unnecessary comments, also in configuration files. Write one only for a reason that the code itself cannot show, never for what the code does.
 - Code, comments, commit messages and documents are in English.
 - Use the terms from `docs/process.md` for names in the code, for example `requirement`, `proof`, `achievement`.
 - Every new dependency needs a reason in the spec and a fixed version.
@@ -88,4 +89,19 @@ Created by the first implementation ticket. If a folder does not exist yet, do n
 
 ## Commands
 
-None yet. The first implementation ticket adds the commands to start, test and measure.
+Run them in the root of the repository. Only Docker is needed. The commands with `exec` need the running project.
+
+| Task | Command |
+|---|---|
+| Prepare once | `cp .env.example .env` |
+| Start, also after a change of dependencies or settings | `docker compose up --build` |
+| Stop, the data is kept | `docker compose down` |
+| Stop and **delete the database** | `docker compose down -v` |
+| All backend tests | `docker compose exec backend python -m pytest` |
+| One test | `docker compose exec backend python -m pytest tests/test_health.py::test_health_answers_ok` |
+| Check the types and build the frontend | `docker compose exec frontend npm run build` |
+
+- The page is at `http://localhost:5173`, the API at `http://localhost:8000`.
+- Changes in `backend/app`, `backend/tests` and `frontend/src` are used at once. Everything else needs `docker compose up --build`.
+- Every pull request runs the backend tests and the frontend build (`.github/workflows/tests.yml`).
+- The command to measure AI steps comes with ticket T06.
