@@ -55,6 +55,7 @@ Created by the first implementation ticket. If a folder does not exist yet, do n
 ## Code
 
 - Readable code with small functions and clear names. Both team members must be able to explain all of it.
+- No unnecessary comments, also in configuration files. Write one only for a reason that the code itself cannot show, never for what the code does.
 - Code, comments, commit messages and documents are in English.
 - Use the terms from `docs/process.md` for names in the code, for example `requirement`, `proof`, `achievement`.
 - Every new dependency needs a reason in the spec and a fixed version.
