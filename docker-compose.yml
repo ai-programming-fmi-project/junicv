@@ -1,0 +1,48 @@
+name: junicv
+
+services:
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: junicv
+      POSTGRES_PASSWORD: junicv
+      POSTGRES_DB: junicv
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # Over TCP, because the first start runs a temporary server without it.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "junicv"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build: ./backend
+    environment:
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      # Without a value in .env this is the database above.
+      DATABASE_URL: ${DATABASE_URL:-postgresql://junicv:junicv@db:5432/junicv}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - ./backend/tests:/app/tests
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./frontend/src:/app/src
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
