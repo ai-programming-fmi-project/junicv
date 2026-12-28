@@ -154,11 +154,11 @@ We found no experiment about certificates on CVs of junior developers. The close
 
 ### 15. Rewriting sees only one entry (step 18)
 
-The rest of the CV is not sent. It is not needed, and the teachers asked us to send only the context of that section. We did not measure this. If texts repeat each other, we can add the other entries to the prompt.
+The rest of the CV is not sent. It is not needed for one section, and a shorter prompt costs less. We did not measure this. If texts repeat each other, we can add the other entries to the prompt.
 
 ### 16. Branches: `dev` and `main`
 
-All tickets go to `dev`. `main` gets `dev` at the end of each milestone, so visitors and teachers always see a version that starts. The price is one extra merge per milestone, and issues do not close by themselves, because GitHub closes them only on the default branch.
+All tickets go to `dev`. `main` gets `dev` at the end of each milestone, so `main` always has a version that starts. The price is one extra merge per milestone, and issues do not close by themselves, because GitHub closes them only on the default branch.
 
 ### 17. Pydantic AI as the library for model calls
 
