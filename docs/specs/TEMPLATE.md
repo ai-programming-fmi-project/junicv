@@ -73,9 +73,9 @@
 
 **Without a model**
 
-| Rule | Test |
+| Crucial process | Test |
 |---|---|
-| R1 | |
+| | |
 
 **With a model** *(cases for `spec.yaml`)*
 
@@ -135,7 +135,7 @@
 - [ ] All paths, names and settings in section 2 exist.
 - [ ] Every criterion of the issue is in section 11.
 - [ ] Nothing contradicts `docs/process.md`, and nothing in it is missing for this ticket.
-- [ ] Every rule in section 5 can be true or false, and has a test in section 9 or a check in section 11.
+- [ ] Every rule in section 5 can be true or false. Section 9 has a test for every crucial process, or says why none is needed.
 - [ ] Every error in section 8 has an answer for the user.
 - [ ] Every phase has a check that can be run.
 - [ ] There are no open questions and no words like "maybe", "etc." or "as needed".

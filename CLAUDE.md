@@ -83,7 +83,9 @@ Created by the first implementation ticket. If a folder does not exist yet, do n
 
 ## Tests
 
-- **Without a model:** every rule in code has a test. These tests run on every pull request, use the test models of Pydantic AI and block real requests.
+- The tests of the AI steps are part of the project's goal. Tests of normal code only support it.
+- **Without a model:** only integration tests, and only for crucial processes: those where a mistake loses data, shows something false or lets someone see what they must not see. One process has one to three tests. A test starts the process as the app does, through its endpoint or command, with the real test database. Only the model and GitHub are replaced. These tests run on every pull request, use the test models of Pydantic AI and block real requests.
+- No tests for single functions, contracts or settings. High coverage is not a goal.
 - **With a model:** the behaviour of each AI step is described in `spec.yaml` as cases with expected properties, several runs and a required share of correct ones. Write the case before the prompt. These tests cost money, so run only the cases of your step and stay within the limit in the spec.
 - Never say that something works if you did not run it.
 
