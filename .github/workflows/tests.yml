@@ -8,6 +8,22 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:18.7
+        env:
+          POSTGRES_USER: junicv
+          POSTGRES_PASSWORD: junicv
+          POSTGRES_DB: junicv
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U junicv"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgresql://junicv:junicv@localhost:5432/junicv
     defaults:
       run:
         working-directory: backend
@@ -19,6 +35,7 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
       - run: pip install -r requirements.txt
+      - run: python -m app.reset_database
       - run: python -m pytest
 
   frontend:
@@ -35,3 +52,25 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r backend/requirements.txt
+      - run: npm ci
+        working-directory: frontend
+      - run: |
+          (cd backend && python -m app.contracts.export) | (cd frontend && npm run contracts)
+          git diff --exit-code frontend/src/contracts.ts
+        shell: bash

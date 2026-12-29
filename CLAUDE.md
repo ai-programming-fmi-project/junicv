@@ -77,13 +77,17 @@ Created by the first implementation ticket. If a folder does not exist yet, do n
 ## Data and secrets
 
 - Data between steps uses the shared contracts (Pydantic models). If a contract has to change, ask first, because the other team member may be using it.
+- Lists in contracts are tuples, because SQLAlchemy does not notice changes inside JSON. To change a contract, make a new one with `model_copy` and assign it to the row.
+- After a change of a contract, generate the TypeScript types and commit `frontend/src/contracts.ts` together with it. Never edit this file by hand. A pull request fails if it does not match.
 - Secrets are only in `.env`, which is never committed, printed or read into a prompt. `.env.example` contains names without values.
 - Never write API keys, access tokens or the content of CVs into logs.
 - Test data is invented. No real CVs, names, e-mail addresses or private code.
 
 ## Tests
 
-- **Without a model:** every rule in code has a test. These tests run on every pull request, use the test models of Pydantic AI and block real requests.
+- The tests of the AI steps are part of the project's goal. Tests of normal code only support it.
+- **Without a model:** only integration tests, and only for crucial processes: those where a mistake loses data, shows something false or lets someone see what they must not see. One process has one to three tests. A test starts the process as the app does, through its endpoint or command, with the real test database. Only the model and GitHub are replaced. These tests run on every pull request, use the test models of Pydantic AI and block real requests.
+- No tests for single functions, contracts or settings. High coverage is not a goal.
 - **With a model:** the behaviour of each AI step is described in `spec.yaml` as cases with expected properties, several runs and a required share of correct ones. Write the case before the prompt. These tests cost money, so run only the cases of your step and stay within the limit in the spec.
 - Never say that something works if you did not run it.
 
@@ -97,6 +101,9 @@ Run them in the root of the repository. Only Docker is needed. The commands with
 | Start, also after a change of dependencies or settings | `docker compose up --build` |
 | Stop, the data is kept | `docker compose down` |
 | Stop and **delete the database** | `docker compose down -v` |
+| Create the tables and load the example, **deletes all data** | `docker compose exec backend python -m app.reset_database` |
+| Load only the example profile again, other profiles are kept | `docker compose exec backend python -m app.load_example` |
+| Generate the TypeScript types | `docker compose exec -T backend python -m app.contracts.export \| docker compose exec -T frontend npm run contracts` |
 | All backend tests | `docker compose exec backend python -m pytest` |
 | One test | `docker compose exec backend python -m pytest tests/test_health.py::test_health_answers_ok` |
 | Check the types and build the frontend | `docker compose exec frontend npm run build` |

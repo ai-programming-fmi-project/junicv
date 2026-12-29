@@ -87,6 +87,14 @@ cp .env.example .env
 docker compose up --build
 ```
 
+The first time, create the tables and load an invented example profile. Run this in a second terminal, in the same folder, while the project is running:
+
+```bash
+docker compose exec backend python -m app.reset_database
+```
+
+Run it again when a table or a contract has changed, or when you see an error such as `relation ... does not exist` or a `ValidationError` while saved data is read. **It deletes all data in your local database.**
+
 Then open <http://localhost:5173>. The page shows "Backend answers". The API is at <http://localhost:8000>, with its documentation at <http://localhost:8000/docs>.
 
 All values in `.env` can stay empty for now. `Ctrl+C` stops the project, and the data in the database is kept.

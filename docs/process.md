@@ -365,7 +365,7 @@ The AI sorts each certificate into one of three groups:
 | Achievement | One optional field "Prize, grade, users?". Empty means that the CV says nothing about it |
 | Only in the CV | One optional field "What did you build yourself, and with what?", when the CV says too little |
 | Going back | If proof changes on screen 3, the suggestions are made again. The user's own switches stay |
-| Generate again | Only items without a text are written. A text the user has edited is never overwritten |
+| Generate again | Only items without a text are written. A text the user has edited is never overwritten. After a change of the profile, "Run again" also writes the texts of jobs again, except those the user has edited |
 | Profile changed later | An older CV shows "Your profile has changed. Run again?" |
 | Saved | `cv`; role and achievement in `project` |
 
@@ -419,9 +419,9 @@ HTML and CSS, printed by Playwright. The program counts the pages after every Ge
 |---|---|---|---|
 | `profile` | One signed-in account | Account number and name, last visit, CV text and file name, photo, JSON: form, suggestions | 1 to 3 |
 | `repository` | One repository of one profile, at its last commit | Everything from step 4, type, quote, sentence, technologies, achievement | 4, 5 |
-| `repo_file` | One text file | Repository, path, text | 8 |
-| `project` | One product of one profile | Name, sentence, repositories, suggested (tick from step 6), rule, reason, included (tick by the user), role, achievement | 5, 6, 7, 14 |
-| `job` | One posting | Text, position, company, field, JSON: requirements and proof | 9 to 12 |
+| `repo_file` | One text file | Repository, commit, path, text | 8 |
+| `project` | One product of one profile | Name, sentence, repositories, the project of the form that it belongs to, suggested (tick from step 6), rule, reason, included (tick by the user), role, achievement | 5, 6, 7, 14 |
+| `job` | One posting | Text, position, company, field, JSON: requirements, daily tasks and proof | 9 to 12 |
 | `project_review` | One project read for one job | Depth, field, JSON: proof with file and line | 11 |
 | `cv` | One document for one job | JSON: items with on or off, order, reason, who decided, text | 13 to 18 |
 | `ai_task` | One AI call or download | Step, status, model, tool calls, tokens, cost, error | every AI step, 8 |
