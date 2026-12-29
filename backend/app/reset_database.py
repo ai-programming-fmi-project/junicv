@@ -1,6 +1,7 @@
 from sqlalchemy import Connection, text
 
-from app.database import engine
+from app.database import SessionLocal, engine
+from app.load_example import load_example
 from app.tables import Base
 
 
@@ -13,4 +14,6 @@ def create_tables(connection: Connection) -> None:
 if __name__ == "__main__":
     with engine.begin() as connection:
         create_tables(connection)
-    print(f"Created {len(Base.metadata.tables)} tables.")
+    with SessionLocal.begin() as session:
+        load_example(session)
+    print(f"Created {len(Base.metadata.tables)} tables and loaded the example profile.")
