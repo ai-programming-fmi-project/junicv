@@ -7,7 +7,7 @@
 | **Steps** | "What is saved" and the outputs of all steps |
 | **Needs** | T02 |
 | **Author** | Kristiyan Bogdanov |
-| **Status** | ready |
+| **Status** | implemented |
 
 ## 1. Goal
 
@@ -1100,8 +1100,8 @@ What is checked instead:
 
 **Files:** new `backend/app/contracts/*.py` without `export.py`; changed `backend/requirements.txt`
 
-- [ ] Add `pydantic`, `sqlalchemy` and `psycopg[binary]` to `requirements.txt`, then start again with `docker compose up --build`
-- [ ] Contracts from section 4.2
+- [x] Add `pydantic`, `sqlalchemy` and `psycopg[binary]` to `requirements.txt`, then start again with `docker compose up --build`
+- [x] Contracts from section 4.2
 
 **Check:** `docker compose exec backend python -c "import app.contracts"` ends without an error.
 
@@ -1111,10 +1111,10 @@ What is checked instead:
 
 **Files:** new `backend/app/contracts/export.py`, `frontend/src/contracts.ts` (generated); changed `frontend/package.json`, `frontend/package-lock.json`, `.github/workflows/tests.yml`
 
-- [ ] `export.py` from section 4.2
-- [ ] Add the dev dependency without a local Node: `docker run --rm -v "$PWD/frontend":/app -w /app node:24.24.0-slim npm install --package-lock-only --save-dev --save-exact json-schema-to-typescript@17.0.2`
-- [ ] Add the script `contracts`, start again with `docker compose up --build`, generate the file
-- [ ] CI job `contracts`: Python 3.12 and Node 24 as in the other two jobs, install both, run `(cd backend && python -m app.contracts.export) | (cd frontend && npm run contracts)`, then `git diff --exit-code frontend/src/contracts.ts`. Set `shell: bash` for this step, so that an error of the first command also fails the job
+- [x] `export.py` from section 4.2
+- [x] Add the dev dependency without a local Node: `docker run --rm -v "$PWD/frontend":/app -w /app node:24.24.0-slim npm install --package-lock-only --save-dev --save-exact json-schema-to-typescript@17.0.2`
+- [x] Add the script `contracts`, start again with `docker compose up --build`, generate the file
+- [x] CI job `contracts`: Python 3.12 and Node 24 as in the other two jobs, install both, run `(cd backend && python -m app.contracts.export) | (cd frontend && npm run contracts)`, then `git diff --exit-code frontend/src/contracts.ts`. Set `shell: bash` for this step, so that an error of the first command also fails the job
 
 **Check:**
 
@@ -1128,10 +1128,10 @@ What is checked instead:
 
 **Files:** new `backend/app/database.py`, `backend/app/tables.py`, `backend/app/reset_database.py`, `backend/tests/conftest.py`; changed `.github/workflows/tests.yml`
 
-- [ ] Database and tables from section 4.3
-- [ ] `reset_database.py`, still without the example. Until phase 4 its last line is `Created 8 tables.`
-- [ ] Setup of the test database from section 9
-- [ ] CI job `backend`: service `postgres:18.7` with user, password and database `junicv`, a health check with `pg_isready`, port 5432, and `DATABASE_URL=postgresql://junicv:junicv@localhost:5432/junicv`. Run `python -m app.reset_database` before the tests
+- [x] Database and tables from section 4.3
+- [x] `reset_database.py`, still without the example. Until phase 4 its last line is `Created 8 tables.`
+- [x] Setup of the test database from section 9
+- [x] CI job `backend`: service `postgres:18.7` with user, password and database `junicv`, a health check with `pg_isready`, port 5432, and `DATABASE_URL=postgresql://junicv:junicv@localhost:5432/junicv`. Run `python -m app.reset_database` before the tests
 
 **Check:**
 
@@ -1145,8 +1145,8 @@ What is checked instead:
 
 **Files:** new `backend/app/example/*.py`, `backend/app/load_example.py`; changed `backend/app/reset_database.py`
 
-- [ ] Data from section 4.5
-- [ ] `load_example.py`, and call it in `reset_database.py`
+- [x] Data from section 4.5
+- [x] `load_example.py`, and call it in `reset_database.py`
 
 **Check:**
 
@@ -1159,9 +1159,9 @@ What is checked instead:
 
 **Files:** changed `README.md`, `CLAUDE.md`
 
-- [ ] `README.md`, "Getting started": after the start, run `reset_database` once in a second terminal. Run it again when a table or contract has changed. It deletes all local data
-- [ ] `CLAUDE.md`, "Commands": the three commands from section 4.4, with **deletes all data** at the first one
-- [ ] `CLAUDE.md`, "Data and secrets": after a change of a contract, generate the types and commit them together
+- [x] `README.md`, "Getting started": after the start, run `reset_database` once in a second terminal. Run it again when a table or contract has changed. It deletes all local data
+- [x] `CLAUDE.md`, "Commands": the three commands from section 4.4, with **deletes all data** at the first one
+- [x] `CLAUDE.md`, "Data and secrets": after a change of a contract, generate the types and commit them together
 
 **Check:** follow "Getting started" in a new clone after `docker compose down` in the first one. Compose uses the project name `junicv` in both, so the database is shared, and `reset_database` deletes its data. **Ask before this check if the database holds data that someone needs.**
 
@@ -1169,12 +1169,12 @@ What is checked instead:
 
 | Done | Criterion | Checked by |
 |---|---|---|
-| [ ] | Pydantic models exist for the form, repository, project, requirement, review, selection and CV text | Phase 1, and the example uses all of them |
-| [ ] | The 8 tables exist and can be created with one command | Phase 3, checks 1 and 2 |
-| [ ] | One invented profile with 3 to 5 projects, one posting and one finished CV can be loaded | Phase 4, checks 1 and 2 |
-| [ ] | The frontend has matching TypeScript types | Phase 2, checks 1 and 2, and the CI job `contracts` |
+| [x] | Pydantic models exist for the form, repository, project, requirement, review, selection and CV text | Phase 1, and the example uses all of them |
+| [x] | The 8 tables exist and can be created with one command | Phase 3, checks 1 and 2 |
+| [x] | One invented profile with 3 to 5 projects, one posting and one finished CV can be loaded | Phase 4, checks 1 and 2 |
+| [x] | The frontend has matching TypeScript types | Phase 2, checks 1 and 2, and the CI job `contracts` |
 | [ ] | All CI jobs pass in the pull request | GitHub |
-| [ ] | The example reads like a believable CV, follows R19 to R21 and contains no real person | Person |
+| [x] | The example reads like a believable CV, follows R19 to R21 and contains no real person | Kristiyan Bogdanov |
 
 ## 12. Decisions
 
@@ -1198,9 +1198,14 @@ What is checked instead:
 
 | Section or rule | What was done instead | Why | Approved by |
 |---|---|---|---|
-| | | | |
+| 4.5, files | The two AI tasks are in `example/job.py` | The section names no file for them, and both belong to steps of the job | Small, no approval needed |
+| 4.5, stored code | `requirements.txt` of `weather-box` has one line. READMEs and source files have 10 to 40 lines | It is a dependency file, and one line is realistic | Small, no approval needed |
+| 4.2 `Contract`, 4.3 `create_engine` | Added `hide_input_in_errors=True` and `hide_parameters=True` | Without them the error message of a failed save contains the CV text, and it could get into a log | Kristiyan Bogdanov |
+| Phase 5, check | The new clone was made from the local branch, not from GitHub | The branch was not pushed yet | Small, no approval needed |
 
-**Not checked:** *what could not be checked, and why*
+**Not checked:**
+
+- The CI jobs. They run only in the pull request. The same commands passed locally in the containers.
 
 **For the next tickets:**
 
@@ -1210,6 +1215,7 @@ What is checked instead:
 - Similar to Proven in T20 means adding a `UserSource`. The old source stays.
 - After a change of the profile, "Run again" also writes the texts of jobs again, except those with `changed_by_user` (step 14).
 - Show only what still exists: a CV can refer to a form entry or project that was deleted.
+- **Open, before the first endpoint that saves a CV:** two kinds of error messages can still contain saved content: an invalid value in a JSON column with a list, for example `requirements`, and PostgreSQL's own "Failing row contains ...", for example when a required value is missing. Do not write the text of these errors into a log.
 
 ---
 

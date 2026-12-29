@@ -77,6 +77,8 @@ Created by the first implementation ticket. If a folder does not exist yet, do n
 ## Data and secrets
 
 - Data between steps uses the shared contracts (Pydantic models). If a contract has to change, ask first, because the other team member may be using it.
+- Lists in contracts are tuples, because SQLAlchemy does not notice changes inside JSON. To change a contract, make a new one with `model_copy` and assign it to the row.
+- After a change of a contract, generate the TypeScript types and commit `frontend/src/contracts.ts` together with it. Never edit this file by hand. A pull request fails if it does not match.
 - Secrets are only in `.env`, which is never committed, printed or read into a prompt. `.env.example` contains names without values.
 - Never write API keys, access tokens or the content of CVs into logs.
 - Test data is invented. No real CVs, names, e-mail addresses or private code.
@@ -99,6 +101,9 @@ Run them in the root of the repository. Only Docker is needed. The commands with
 | Start, also after a change of dependencies or settings | `docker compose up --build` |
 | Stop, the data is kept | `docker compose down` |
 | Stop and **delete the database** | `docker compose down -v` |
+| Create the tables and load the example, **deletes all data** | `docker compose exec backend python -m app.reset_database` |
+| Load only the example profile again, other profiles are kept | `docker compose exec backend python -m app.load_example` |
+| Generate the TypeScript types | `docker compose exec -T backend python -m app.contracts.export \| docker compose exec -T frontend npm run contracts` |
 | All backend tests | `docker compose exec backend python -m pytest` |
 | One test | `docker compose exec backend python -m pytest tests/test_health.py::test_health_answers_ok` |
 | Check the types and build the frontend | `docker compose exec frontend npm run build` |
